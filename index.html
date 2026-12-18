@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đề cương — Giáo dục kĩ năng hợp tác cho học sinh lớp 2</title>
+<style>
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+:root{--navy:#0B2447;--navy2:#143A6B;--gold:#C99A3C;--gold-l:#F3E5C8;--ink:#1E2A3A;--grey:#5A6B7D;--bg:#F4F6FA;--line:#D8E0EC}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,'Segoe UI',Arial,sans-serif;background:#081426}
+.slide{background:var(--bg);color:var(--ink);padding:84px 110px}
+.slide::before{content:'';position:absolute;top:0;left:0;right:0;height:10px;background:var(--gold)}
+.slide.cover,.slide.dark{background:radial-gradient(1100px 700px at 88% -10%,#1B4A82 0,var(--navy) 55%);color:#fff}
+.slide.cover::before,.slide.dark::before{display:none}
+.slide.cover{border-left:16px solid var(--gold)}
+.kicker{font-size:25px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.kicker.gold{color:var(--gold-l)}
+h1{font-size:92px;line-height:1.08;margin:26px 0 34px;letter-spacing:-.01em}
+h2{font-size:62px;line-height:1.12;margin:0 0 20px;color:var(--navy);letter-spacing:-.01em}
+.dark h2,.cover h2{color:#fff}
+h3{font-size:34px;margin:0 0 12px;color:var(--navy)}
+.sub{font-size:30px;color:var(--grey);margin:0 0 44px}
+.cover-sub{font-size:36px;line-height:1.45;color:var(--gold-l);margin:0 0 44px}
+.cover-meta{font-size:31px;line-height:1.55;color:#fff}
+.cover-foot{position:absolute;bottom:72px;left:110px;font-size:26px;font-weight:700;letter-spacing:.18em;color:var(--gold-l)}
+.gold-line{width:150px;height:8px;background:var(--gold);border-radius:4px;margin:0 0 42px}
+.cover-ring{position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+.cover-ring.r1{width:760px;height:760px;right:-240px;top:-300px}
+.cover-ring.r2{width:520px;height:520px;right:-160px;bottom:-260px;background:rgba(201,154,60,.22)}
+.grid{display:grid;gap:34px;margin-top:44px} .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:42px 44px;display:flex;gap:30px;box-shadow:0 18px 44px rgba(11,36,71,.08)}
+.card p{font-size:27px;line-height:1.45;margin:0;color:var(--ink)}
+.num{flex:0 0 92px;width:92px;height:92px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800}
+.grid .card:nth-child(2) .num,.grid .card:nth-child(4) .num{background:var(--navy2)}
+.grid .card:nth-child(3) .num{background:var(--gold)}
+.num.big{margin-bottom:30px}
+.rows{display:flex;flex-direction:column;gap:26px;margin-top:46px}
+.row{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 44px;display:flex;gap:44px;align-items:center;box-shadow:0 14px 36px rgba(11,36,71,.06)}
+.row b{flex:0 0 360px;font-size:31px;color:var(--navy)} .row span{font-size:29px;line-height:1.4}
+.rows.compact .row{padding:26px 40px} .rows.compact b.rtitle{flex:0 0 640px}
+.rnum{flex:0 0 72px;width:72px;height:72px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800}
+.quote{background:#fff;color:var(--navy);border-radius:28px;padding:64px 72px;font-size:40px;line-height:1.5;margin-top:56px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.pills{display:flex;gap:24px;margin-top:56px;flex-wrap:wrap}
+.pill{background:var(--navy2);color:#fff;font-size:27px;font-weight:700;padding:24px 36px;border-radius:999px}
+.pill.gold-pill{background:var(--gold)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:52px}
+.col-title{font-size:36px;color:var(--navy2);margin-bottom:34px}
+.steps{font-size:31px;line-height:1.45;margin:0;padding-left:44px} .steps li{margin-bottom:34px} .steps.plain{list-style:none;padding:0}
+.chapter{background:#fff;border:1px solid var(--line);border-radius:28px;padding:52px 48px;box-shadow:0 18px 44px rgba(11,36,71,.08)}
+.chapter p{font-size:28px;line-height:1.5;margin:0}
+.chapter.featured{background:var(--navy);color:#fff} .chapter.featured h3{color:#fff} .chapter.featured p{color:var(--gold-l)}
+.skills{display:grid;grid-template-columns:repeat(6,1fr);gap:28px;margin-top:56px}
+.skill{background:#fff;border:1px solid var(--line);border-radius:26px;padding:46px 18px 40px;text-align:center;box-shadow:0 16px 40px rgba(11,36,71,.07)}
+.letter{width:118px;height:118px;border-radius:50%;background:var(--navy);color:#fff;font-size:52px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 34px}
+.skill:nth-child(3) .letter{background:var(--gold)} .skill:nth-child(even) .letter{background:var(--navy2)}
+.skill h3{font-size:29px;line-height:1.35;margin:0}
+.takeaway{text-align:center;font-size:32px;color:var(--navy2);margin-top:58px}
+.process{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:150px}
+.process-line{position:absolute;left:6%;right:6%;top:105px;height:6px;background:var(--line);border-radius:3px}
+.pstep{text-align:center;position:relative}
+.pcircle{width:210px;height:210px;border-radius:50%;background:var(--navy);color:#fff;font-size:82px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 44px;box-shadow:0 22px 48px rgba(11,36,71,.22)}
+.pstep:nth-child(3) .pcircle{background:var(--gold)} .pstep:nth-child(even) .pcircle{background:var(--navy2)}
+.pstep p{font-size:30px;font-weight:700;color:var(--navy);line-height:1.35;margin:0}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.shown{opacity:1;transform:none}
+#progress{position:fixed;left:0;bottom:0;height:6px;background:var(--gold);z-index:50;transition:width .4s ease}
+#counter{position:fixed;right:26px;bottom:18px;color:#8fa3bd;font:600 15px Inter,system-ui;z-index:50}
+#hint{position:fixed;left:26px;bottom:18px;color:#8fa3bd;font:500 14px Inter,system-ui;z-index:50}
+.slide{overflow:hidden}
+.slide.active{animation:slideIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes slideIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+.cover-ring{animation:floaty 9s ease-in-out infinite alternate}
+.cover-ring.r2{animation-duration:12s}
+@keyframes floaty{from{transform:translateY(0) scale(1)}to{transform:translateY(34px) scale(1.05)}}
+.card,.chapter,.skill,.row{transition:transform .35s ease,box-shadow .35s ease}
+.card:hover,.chapter:hover,.skill:hover,.row:hover{transform:translateY(-8px);box-shadow:0 30px 64px rgba(11,36,71,.16)}
+.letter,.num,.pcircle,.rnum{transition:transform .35s ease}
+.skill:hover .letter,.card:hover .num,.pstep:hover .pcircle{transform:scale(1.12) rotate(-4deg)}
+.gold-line{background:linear-gradient(90deg,var(--gold),#E8C87E,var(--gold));background-size:200% 100%;animation:shimmer 2.6s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.process-line{transform-origin:left;animation:drawLine 1.4s ease both}
+@keyframes drawLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pill{transition:transform .3s ease} .pill:hover{transform:translateY(-5px) scale(1.04)}
+
+.cover-art{position:absolute;right:70px;bottom:86px;width:560px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35));animation:floaty 7s ease-in-out infinite alternate}
+.chart-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:36px;margin-top:40px}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px 48px;box-shadow:0 18px 44px rgba(11,36,71,.08)}
+.chart-card h3{margin-bottom:30px}
+.donut-wrap{display:flex;align-items:center;gap:44px}.donut{width:340px;height:340px;flex:0 0 340px}
+.donut circle{transition:stroke-dasharray 1.2s ease}
+.donut-num{font-size:54px;font-weight:800;fill:var(--navy)}.donut-lab{font-size:17px;fill:var(--grey)}
+.legend{list-style:none;margin:0;padding:0;font-size:28px;line-height:2}
+.legend i{display:inline-block;width:24px;height:24px;border-radius:7px;margin-right:16px}
+.bars{display:flex;flex-direction:column;gap:26px}
+.bar-row{display:grid;grid-template-columns:360px 1fr 110px;align-items:center;gap:24px;font-size:27px}
+.bar-track{height:34px;background:#E8EDF5;border-radius:17px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:17px;background:linear-gradient(90deg,var(--navy),var(--navy2) 60%,var(--gold));transition:width 1.1s cubic-bezier(.2,.7,.2,1) .15s}
+.slide.active .reveal.shown .bar-fill,.reveal.shown .bar-fill{width:var(--w)}
+.chart-note{font-size:26px;color:var(--grey);margin:34px 0 0}
+@media (prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}}
+@media print{.slide{position:relative;page-break-after:always} .reveal{opacity:1;transform:none} #progress,#counter,#hint{display:none}}
+</style></head><body>
+<div class="deck-viewport"><main class="deck-stage" id="stage">
+<section class="slide cover"><div class="slide-content">
+<div class="cover-ring r1"></div><div class="cover-ring r2"></div>
+<div class="kicker gold reveal">Trường Đại học Sư phạm Hà Nội 2 &nbsp;•&nbsp; Đề cương đề án tốt nghiệp thạc sĩ</div>
+<h1 class="reveal">GIÁO DỤC KĨ NĂNG HỢP TÁC<br>CHO HỌC SINH LỚP 2</h1>
+<p class="cover-sub reveal">Thông qua tổ chức hoạt động nhóm trong dạy học môn Tự nhiên và Xã hội<br>tại Trường Tiểu học Phù Khê 1, thành phố Bắc Ninh</p>
+<div class="gold-line reveal"></div>
+<p class="cover-meta reveal">Học viên: <b>Lê Thị Thanh Sơn</b><br>Ngành: Giáo dục học Tiểu học (8140101) &nbsp;•&nbsp; GVHD: TS. Đàm Thị Hòa</p>
+<svg class="cover-art reveal" viewBox="0 0 560 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Học sinh làm việc nhóm">
+<ellipse cx="280" cy="392" rx="230" ry="34" fill="rgba(0,0,0,.22)"/>
+<rect x="120" y="286" width="320" height="26" rx="13" fill="#C99A3C"/>
+<rect x="150" y="312" width="18" height="78" rx="8" fill="#8A6A28"/><rect x="392" y="312" width="18" height="78" rx="8" fill="#8A6A28"/>
+<rect x="205" y="238" width="150" height="52" rx="10" fill="#FFFFFF"/><rect x="222" y="254" width="116" height="9" rx="4" fill="#D8E0EC"/><rect x="222" y="270" width="84" height="9" rx="4" fill="#D8E0EC"/>
+<g><circle cx="150" cy="150" r="46" fill="#F2C49B"/><path d="M104 148a46 46 0 0 1 92 0l0-14a46 34 0 0 0-92 0z" fill="#22304A"/><path d="M96 292c4-62 26-92 54-92s50 30 54 92z" fill="#2E6FB7"/><circle cx="134" cy="152" r="5" fill="#22304A"/><circle cx="166" cy="152" r="5" fill="#22304A"/><path d="M136 172q14 12 28 0" stroke="#22304A" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g><circle cx="280" cy="112" r="50" fill="#F7CFA8"/><path d="M230 110a50 50 0 0 1 100 0l0-16a50 36 0 0 0-100 0z" fill="#4A2E1B"/><circle cx="226" cy="128" r="17" fill="#4A2E1B"/><circle cx="334" cy="128" r="17" fill="#4A2E1B"/><path d="M220 292c5-70 30-104 60-104s55 34 60 104z" fill="#C99A3C"/><circle cx="262" cy="114" r="5" fill="#22304A"/><circle cx="298" cy="114" r="5" fill="#22304A"/><path d="M264 136q16 13 32 0" stroke="#22304A" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g><circle cx="410" cy="150" r="46" fill="#E8B088"/><path d="M364 148a46 46 0 0 1 92 0l0-14a46 34 0 0 0-92 0z" fill="#22304A"/><path d="M356 292c4-62 26-92 54-92s50 30 54 92z" fill="#3E9B8F"/><circle cx="394" cy="152" r="5" fill="#22304A"/><circle cx="426" cy="152" r="5" fill="#22304A"/><path d="M396 172q14 12 28 0" stroke="#22304A" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g font-family="Inter,Arial" font-size="30" font-weight="800"><circle cx="92" cy="66" r="34" fill="#FFFFFF"/><text x="92" y="78" text-anchor="middle" fill="#0B2447">A</text>
+<circle cx="478" cy="58" r="34" fill="#C99A3C"/><text x="478" y="70" text-anchor="middle" fill="#fff">B</text>
+<circle cx="500" cy="210" r="30" fill="#FFFFFF"/><text x="500" y="221" text-anchor="middle" fill="#0B2447">C</text></g>
+</svg><div class="cover-foot reveal">PHÚ THỌ – 2026</div></div><!-- NOTES: Mở đầu: giới thiệu tên đề tài, học viên, GVHD. --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">Lộ trình báo cáo</div><h2 class="reveal">Từ lí luận đến thực nghiệm</h2><p class="sub reveal">Bốn phần trình bày trong 12–15 phút</p><div class="grid g2"><article class="card reveal"><div class="num">01</div><div><h3>Vấn đề nghiên cứu</h3><p>Lí do chọn đề tài, mục đích, giả thuyết, phạm vi</p></div></article><article class="card reveal"><div class="num">02</div><div><h3>Cơ sở lí luận</h3><p>Khái niệm, cấu trúc kĩ năng, quy trình hoạt động nhóm</p></div></article><article class="card reveal"><div class="num">03</div><div><h3>Thực trạng</h3><p>Khảo sát 426 học sinh, 12 giáo viên, 3 cán bộ quản lí</p></div></article><article class="card reveal"><div class="num">04</div><div><h3>Biện pháp &amp; thực nghiệm</h3><p>5 biện pháp, khảo nghiệm, thực nghiệm sư phạm</p></div></article></div></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">1. Vấn đề nghiên cứu</div><h2 class="reveal">Vì sao chọn đề tài này?</h2><div class="grid g2"><article class="card reveal"><div class="num">1</div><div><h3>Yêu cầu chương trình 2018</h3><p>Giao tiếp và hợp tác là năng lực chung cốt lõi cần hình thành qua mọi môn học.</p></div></article><article class="card reveal"><div class="num">2</div><div><h3>Đặc điểm học sinh lớp 2</h3><p>Muốn giao tiếp nhưng chưa biết lắng nghe, phân công, phối hợp; nhiều em còn rụt rè.</p></div></article><article class="card reveal"><div class="num">3</div><div><h3>Hoạt động nhóm còn hình thức</h3><p>Chia nhóm, giao việc nhưng thiếu hướng dẫn hợp tác → vài em làm thay cả nhóm.</p></div></article><article class="card reveal"><div class="num">4</div><div><h3>Tự nhiên và Xã hội là môi trường lí tưởng</h3><p>Chủ đề gần gũi, giàu tình huống quan sát – khám phá – tạo sản phẩm chung.</p></div></article></div></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">1. Vấn đề nghiên cứu</div><h2 class="reveal">Khoảng trống nghiên cứu &amp; mục đích</h2><div class="grid g2"><article class="card reveal"><div class="num">?</div><div><h3>Khoảng trống</h3><p>Đã có nghiên cứu qua môn Toán, hoạt động trải nghiệm. Chưa có minh chứng thực tiễn tại một trường cụ thể, ở lớp 2, trong môn Tự nhiên và Xã hội — với biện pháp được kiểm chứng bằng thực nghiệm.</p></div></article><article class="card reveal"><div class="num">◎</div><div><h3>Mục đích nghiên cứu</h3><p>Trên cơ sở lí luận và khảo sát thực trạng tại Phù Khê 1, đề xuất biện pháp tổ chức hoạt động nhóm phù hợp với học sinh lớp 2: biết lắng nghe – chia sẻ – phối hợp – chịu trách nhiệm.</p></div></article></div></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">1. Vấn đề nghiên cứu</div><h2 class="reveal">Khách thể, đối tượng và phạm vi</h2>
+<div class="rows">
+<div class="row reveal"><b>Khách thể</b><span>Quá trình giáo dục kĩ năng hợp tác cho học sinh lớp 2 trong dạy học Tự nhiên và Xã hội</span></div>
+<div class="row reveal"><b>Đối tượng</b><span>Các biện pháp tổ chức hoạt động nhóm nhằm giáo dục kĩ năng hợp tác tại Trường Tiểu học Phù Khê 1</span></div>
+<div class="row reveal"><b>Phạm vi nội dung</b><span>6 nhóm kĩ năng: lắng nghe – tôn trọng • trao đổi – chia sẻ • thực hiện nhiệm vụ • phối hợp • giải quyết bất đồng • đánh giá, điều chỉnh</span></div>
+<div class="row reveal"><b>Khách thể khảo sát</b><span><strong>426</strong> học sinh lớp 2 &nbsp;•&nbsp; <strong>12</strong> giáo viên dạy lớp 2 &nbsp;•&nbsp; <strong>3</strong> cán bộ quản lí</span></div>
+</div></div><!-- NOTES:  --></section><section class="slide dark"><div class="slide-content">
+<div class="kicker gold reveal">1. Vấn đề nghiên cứu</div><h2 class="reveal">Giả thuyết khoa học</h2>
+<div class="quote reveal">Nếu hoạt động nhóm được tổ chức với sự <b>phụ thuộc tích cực</b> giữa các thành viên, <b>phân công trách nhiệm rõ ràng</b>, có <b>hướng dẫn</b> và <b>đánh giá quá trình</b> hợp tác, thì kĩ năng hợp tác của học sinh lớp 2 sẽ cải thiện rõ rệt.</div>
+<div class="pills"><span class="pill reveal">Phụ thuộc tích cực</span><span class="pill reveal">Trách nhiệm rõ ràng</span><span class="pill reveal">Hướng dẫn hợp tác</span><span class="pill reveal">Đánh giá quá trình</span><span class="pill gold-pill reveal">→ Kĩ năng hợp tác ↑</span></div></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">1. Vấn đề nghiên cứu</div><h2 class="reveal">Nhiệm vụ và phương pháp nghiên cứu</h2>
+<div class="two-col">
+<div><h3 class="col-title reveal">4 nhiệm vụ</h3><ol class="steps">
+<li class="reveal">Xây dựng cơ sở lí luận</li><li class="reveal">Khảo sát, phân tích thực trạng</li>
+<li class="reveal">Đề xuất 5 biện pháp</li><li class="reveal">Khảo nghiệm + thực nghiệm sư phạm</li></ol></div>
+<div><h3 class="col-title reveal">3 nhóm phương pháp</h3><ul class="steps plain">
+<li class="reveal"><b>Lí thuyết:</b> phân tích – tổng hợp, hệ thống hóa</li>
+<li class="reveal"><b>Thực tiễn:</b> phiếu hỏi, phỏng vấn, quan sát có cấu trúc, nghiên cứu sản phẩm, chuyên gia, thực nghiệm</li>
+<li class="reveal"><b>Xử lí số liệu:</b> Excel — ĐTB, ĐLC, tỉ lệ %, kiểm định trước–sau</li></ul></div>
+</div></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">Cấu trúc đề án</div><h2 class="reveal">Ba chương, một logic xuyên suốt</h2><p class="sub reveal">Lí luận → Thực trạng → Biện pháp và kiểm chứng</p>
+<div class="grid g3">
+<article class="chapter reveal"><div class="kicker">Chương 1</div><h3>Cơ sở lí luận</h3><p>Tổng quan • Khái niệm • Cấu trúc kĩ năng • Quy trình hoạt động nhóm • Yếu tố ảnh hưởng</p></article>
+<article class="chapter featured reveal"><div class="kicker gold">Chương 2</div><h3>Thực trạng tại Phù Khê 1</h3><p>Khảo sát mục tiêu, nội dung, hình thức, quy trình, đánh giá và yếu tố ảnh hưởng</p></article>
+<article class="chapter reveal"><div class="kicker">Chương 3</div><h3>Biện pháp &amp; thực nghiệm</h3><p>5 biện pháp • Khảo nghiệm cần thiết/khả thi • Thực nghiệm sư phạm</p></article>
+</div></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">Chương 1. Cơ sở lí luận</div><h2 class="reveal">Cấu trúc kĩ năng hợp tác của học sinh lớp 2</h2><p class="sub reveal">6 nhóm kĩ năng thành phần — căn cứ xây thang đo và biện pháp</p>
+<div class="skills"><article class="skill reveal"><div class="letter">A</div><h3>Lắng nghe<br>&amp; tôn trọng</h3></article><article class="skill reveal"><div class="letter">B</div><h3>Trao đổi<br>&amp; chia sẻ</h3></article><article class="skill reveal"><div class="letter">C</div><h3>Thực hiện<br>nhiệm vụ</h3></article><article class="skill reveal"><div class="letter">D</div><h3>Phối hợp<br>với thành viên</h3></article><article class="skill reveal"><div class="letter">E</div><h3>Giải quyết<br>bất đồng</h3></article><article class="skill reveal"><div class="letter">F</div><h3>Đánh giá<br>&amp; điều chỉnh</h3></article>
+</div><p class="takeaway reveal">Mỗi nhóm gồm 3 biểu hiện quan sát được &nbsp;→&nbsp; thang đo <b>18 biểu hiện</b>, chấm <b>4 mức</b></p></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">Chương 1. Cơ sở lí luận</div><h2 class="reveal">Quy trình tổ chức hoạt động nhóm 5 bước</h2>
+<div class="process"><div class="process-line"></div><div class="pstep reveal"><div class="pcircle">1</div><p>Giao nhiệm vụ<br>&amp; vai trò</p></div><div class="pstep reveal"><div class="pcircle">2</div><p>Hướng dẫn<br>cách hợp tác</p></div><div class="pstep reveal"><div class="pcircle">3</div><p>Học sinh thực hiện<br>GV quan sát, hỗ trợ</p></div><div class="pstep reveal"><div class="pcircle">4</div><p>Báo cáo<br>sản phẩm</p></div><div class="pstep reveal"><div class="pcircle">5</div><p>Nhận xét, tự đánh giá<br>&amp; điều chỉnh</p></div></div></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">Chương 2. Thực trạng</div><h2 class="reveal">Khảo sát thực trạng tại Trường Tiểu học Phù Khê 1</h2><div class="grid g2"><article class="card reveal"><div class="num">1</div><div><h3>Giáo viên &amp; CBQL</h3><p>Phiếu hỏi Likert 5 mức, 28 câu: mục tiêu – nội dung – hình thức – quy trình – đánh giá – yếu tố ảnh hưởng.</p></div></article><article class="card reveal"><div class="num">2</div><div><h3>Học sinh lớp 2</h3><p>Quan sát có cấu trúc bằng thang đo 18 biểu hiện, 2 người quan sát độc lập ≥ 20% học sinh.</p></div></article><article class="card reveal"><div class="num">3</div><div><h3>Phỏng vấn &amp; sản phẩm</h3><p>Làm rõ nguyên nhân đằng sau con số; đối chiếu phiếu học tập, sản phẩm nhóm.</p></div></article><article class="card reveal"><div class="num">4</div><div><h3>Đánh giá chung</h3><p>Kết quả đạt được – hạn chế – nguyên nhân → căn cứ đề xuất biện pháp ở Chương 3.</p></div></article></div></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">Chương 2. Thực trạng</div><h2 class="reveal">Quy mô khảo sát và công cụ thu thập số liệu</h2><p class="sub reveal">Số liệu thiết kế nghiên cứu theo đề cương — biểu đồ kết quả sẽ cập nhật sau khảo sát thật</p>
+<div class="chart-grid">
+<div class="chart-card reveal"><h3>Khách thể khảo sát</h3>
+<div class="donut-wrap"><svg viewBox="0 0 220 220" class="donut">
+<circle cx="110" cy="110" r="86" fill="none" stroke="#D8E0EC" stroke-width="34"/>
+<circle cx="110" cy="110" r="86" fill="none" stroke="#0B2447" stroke-width="34" stroke-dasharray="520 540" transform="rotate(-90 110 110)"/>
+<circle cx="110" cy="110" r="86" fill="none" stroke="#C99A3C" stroke-width="34" stroke-dasharray="15 540" stroke-dashoffset="-520" transform="rotate(-90 110 110)"/>
+<text x="110" y="104" text-anchor="middle" class="donut-num">441</text>
+<text x="110" y="140" text-anchor="middle" class="donut-lab">người tham gia</text></svg>
+<ul class="legend"><li><i style="background:#0B2447"></i>426 học sinh</li>
+<li><i style="background:#C99A3C"></i>12 giáo viên</li>
+<li><i style="background:#D8E0EC"></i>3 cán bộ quản lí</li></ul></div></div>
+<div class="chart-card reveal"><h3>Phiếu khảo sát giáo viên: 28 câu Likert 5 mức</h3>
+<div class="bars"><div class="bar-row"><span>Nhận thức vai trò</span><div class="bar-track"><div class="bar-fill" style="--w:67%"></div></div><b>4 câu</b></div><div class="bar-row"><span>Nội dung giáo dục</span><div class="bar-track"><div class="bar-fill" style="--w:83%"></div></div><b>5 câu</b></div><div class="bar-row"><span>Hình thức &amp; phương pháp</span><div class="bar-track"><div class="bar-fill" style="--w:83%"></div></div><b>5 câu</b></div><div class="bar-row"><span>Quy trình tổ chức</span><div class="bar-track"><div class="bar-fill" style="--w:67%"></div></div><b>4 câu</b></div><div class="bar-row"><span>Kiểm tra, đánh giá</span><div class="bar-track"><div class="bar-fill" style="--w:67%"></div></div><b>4 câu</b></div><div class="bar-row"><span>Yếu tố ảnh hưởng</span><div class="bar-track"><div class="bar-fill" style="--w:100%"></div></div><b>6 câu</b></div>
+</div><p class="chart-note">Thang đo học sinh: 18 biểu hiện × 4 mức &nbsp;•&nbsp; Khảo nghiệm: 5 biện pháp × 2 tiêu chí</p></div>
+</div></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">Chương 3. Biện pháp</div><h2 class="reveal">5 biện pháp giáo dục kĩ năng hợp tác</h2>
+<div class="rows compact"><div class="row reveal"><span class="rnum">1</span><b class="rtitle">Quy tắc nhóm &amp; môi trường tích cực</b><span>Hình thành ý thức hợp tác</span></div><div class="row reveal"><span class="rnum">2</span><b class="rtitle">Nhiệm vụ phụ thuộc tích cực</b><span>Phân công trách nhiệm rõ ràng</span></div><div class="row reveal"><span class="rnum">3</span><b class="rtitle">Rèn kĩ năng thành phần</b><span>Qua tình huống nhóm cụ thể</span></div><div class="row reveal"><span class="rnum">4</span><b class="rtitle">Đa dạng hình thức nhóm</b><span>Mọi học sinh đều được tham gia</span></div><div class="row reveal"><span class="rnum">5</span><b class="rtitle">Đánh giá quá trình &amp; phản hồi</b><span>Tự điều chỉnh hành vi hợp tác</span></div></div></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">Chương 3. Kiểm chứng</div><h2 class="reveal">Khảo nghiệm và thực nghiệm sư phạm</h2><div class="grid g2"><article class="card reveal"><div class="num">✓</div><div><h3>Khảo nghiệm biện pháp</h3><p>Chuyên gia và giáo viên giàu kinh nghiệm chấm tính cần thiết và tính khả thi của 5 biện pháp (thang 5 mức), xếp hạng và góp ý điều chỉnh trước khi thực nghiệm.</p></div></article><article class="card reveal"><div class="num">↗</div><div><h3>Thực nghiệm 6–8 tiết</h3><p>Đo trước – sau bằng cùng thang đo 18 biểu hiện; so sánh điểm 6 nhóm kĩ năng, phân bố 4 mức biểu hiện và kiểm định cặp. Kết luận chỉ trong phạm vi bằng chứng thu được.</p></div></article></div></div><!-- NOTES:  --></section><section class="slide "><div class="slide-content"><div class="kicker reveal">Kết luận dự kiến</div><h2 class="reveal">Đóng góp của đề tài</h2>
+<div class="grid g3"><article class="chapter reveal"><div class="num big">1</div><h3>Lí luận</h3><p>Hệ thống hóa cấu trúc 6 nhóm kĩ năng hợp tác và quy trình hoạt động nhóm 5 bước cho lớp 2.</p></article><article class="chapter reveal"><div class="num big">2</div><h3>Thực tiễn</h3><p>Bức tranh thực trạng có số liệu tại một trường cụ thể; thang đo và phiếu khảo sát dùng lại được.</p></article><article class="chapter reveal"><div class="num big">3</div><h3>Ứng dụng</h3><p>5 biện pháp kèm giáo án thực nghiệm mẫu, giáo viên lớp 2 áp dụng trực tiếp trong môn Tự nhiên và Xã hội.</p></article></div></div><!-- NOTES:  --></section><section class="slide cover"><div class="slide-content">
+<div class="cover-ring r1"></div><div class="cover-ring r2"></div>
+<h1 class="reveal" style="font-size:76px">Cảm ơn thầy/cô<br>đã lắng nghe</h1>
+<p class="cover-sub reveal">Em mong nhận được góp ý của thầy/cô để hoàn thiện đề cương<br>trước khi triển khai khảo sát và thực nghiệm.</p>
+<div class="gold-line reveal"></div>
+<p class="cover-meta reveal">Lê Thị Thanh Sơn &nbsp;•&nbsp; Giáo dục học Tiểu học<br>GVHD: TS. Đàm Thị Hòa</p></div><!-- NOTES:  --></section>
+</main></div>
+<div id="progress"></div><div id="hint">← → / Space / click để hiện ý tiếp theo &nbsp;•&nbsp; E: sửa chữ</div><div id="counter"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0,step=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById('stage');
+st.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`;}
+addEventListener('resize',fit);fit();
+function show(i,all=false){cur=Math.max(0,Math.min(slides.length-1,i));
+slides.forEach((sl,j)=>sl.classList.toggle('active',j===cur));
+const items=[...slides[cur].querySelectorAll('.reveal')];
+step=all?items.length:Math.min(2,items.length);
+items.forEach((el,j)=>el.classList.toggle('shown',j<step));
+document.getElementById('progress').style.width=((cur+1)/slides.length*100)+'%';
+document.getElementById('counter').textContent=(cur+1)+' / '+slides.length;}
+function next(){const items=[...slides[cur].querySelectorAll('.reveal')];
+if(step<items.length){items[step++].classList.add('shown');}else if(cur<slides.length-1)show(cur+1);}
+function prev(){if(step>2){const items=[...slides[cur].querySelectorAll('.reveal')];items[--step].classList.remove('shown');}
+else if(cur>0)show(cur-1,true);}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next();}
+else if(e.key==='ArrowLeft'||e.key==='PageUp')prev();
+else if(e.key.toLowerCase()==='e'){const on=document.body.contentEditable!=='true';document.body.contentEditable=on;alert(on?'Đã bật sửa chữ: click vào chữ để sửa. Bấm E lần nữa để tắt.':'Đã tắt sửa chữ.');}
+else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);});
+addEventListener('click',e=>{if(document.body.contentEditable==='true')return;next();});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(dx<-50)next();else if(dx>50)prev();tx=null;});
+show(0);
+</script></body></html>
